@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Webinar</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f7;
+            padding: 30px;
+        }
+
+        .container {
+            width: 420px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 10px #bbb;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: 1px solid #aaa;
+        }
+
+        button {
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 0.8rem;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        #successMsg {
+            color: green;
+            background: #e6ffe6;
+            padding: 10px;
+            border-radius: 6px;
+            display: none;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Form Pendaftaran Webinar</h2>
+
+    <div id="successMsg">Pendaftaran berhasil!</div>
+
+    <form id="webinarForm">
+
+        <!-- Nama -->
+        <label for="nama">Nama Lengkap:</label>
+        <input type="text" id="nama">
+        <span class="error" id="errorNama"></span>
+
+        <!-- Email -->
+        <label for="email">Email:</label>
+        <input type="email" id="email">
+        <span class="error" id="errorEmail"></span>
+
+        <!-- No HP -->
+        <label for="hp">No HP:</label>
+        <input type="text" id="hp">
+        <span class="error" id="errorHp"></span>
+
+        <!-- Topik Webinar -->
+        <label for="topik">Pilih Topik Webinar:</label>
+        <select id="topik">
+            <option value="">-- Pilih Topik --</option>
+            <option value="marketing">Strategi Marketing</option>
+            <option value="branding">Branding Produk</option>
+            <option value="ads">Iklan & Campaign</option>
+        </select>
+        <span class="error" id="errorTopik"></span>
+
+        <!-- Checkbox -->
+        <input type="checkbox" id="setuju">
+        <label for="setuju">Saya menyetujui syarat & ketentuan</label>
+        <span class="error" id="errorSetuju"></span>
+
+        <button type="submit">Daftar Webinar</button>
+    </form>
+
+</div>
+
+<script>
+    const form = document.getElementById("webinarForm");
+
+    const nama = document.getElementById("nama");
+    const email = document.getElementById("email");
+    const hp = document.getElementById("hp");
+    const topik = document.getElementById("topik");
+    const setuju = document.getElementById("setuju");
+
+    const errorNama = document.getElementById("errorNama");
+    const errorEmail = document.getElementById("errorEmail");
+    const errorHp = document.getElementById("errorHp");
+    const errorTopik = document.getElementById("errorTopik");
+    const errorSetuju = document.getElementById("errorSetuju");
+
+    const successMsg = document.getElementById("successMsg");
+
+    // ----------- VALIDASI SAAT SUBMIT -----------
+    form.addEventListener("submit", function(e){
+        let valid = true;
+        successMsg.style.display = "none";
+
+        // Nama minimal 3 karakter
+        if (nama.value.trim().length < 3) {
+            errorNama.textContent = "Nama minimal 3 karakter.";
+            valid = false;
+        } else {
+            errorNama.textContent = "";
+        }
+
+        // Email — valid & bukan yahoo.com
+        const pattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/i;
+        if (!pattern.test(email.value)) {
+            errorEmail.textContent = "Format email tidak valid.";
+            valid = false;
+        } 
+        else if (email.value.includes("@yahoo.com")) {
+            errorEmail.textContent = "Email tidak boleh menggunakan @yahoo.com.";
+            valid = false;
+        }
+        else {
+            errorEmail.textContent = "";
+        }
+
+        // HP angka
+        if (!/^\d+$/.test(hp.value)) {
+            errorHp.textContent = "Nomor HP harus angka.";
+            valid = false;
+        } else {
+            errorHp.textContent = "";
+        }
+
+        // Topik wajib dipilih
+        if (topik.value === "") {
+            errorTopik.textContent = "Silakan pilih topik.";
+            valid = false;
+        } else {
+            errorTopik.textContent = "";
+        }
+
+        // Checkbox wajib dicentang
+        if (!setuju.checked) {
+            errorSetuju.textContent = "Anda harus menyetujui syarat & ketentuan.";
+            valid = false;
+        } else {
+            errorSetuju.textContent = "";
+        }
+
+        if (!valid) {
+            e.preventDefault();
+            return;
+        }
+
+        // Jika lolos validasi
+        e.preventDefault();
+        successMsg.style.display = "block";
+        form.reset();
+    });
+
+    // ----------- VALIDASI REAL-TIME -----------
+
+    nama.addEventListener("input", function(){
+        errorNama.textContent = 
+            nama.value.trim().length < 3 ? "Minimal 3 karakter." : "";
+    });
+
+    email.addEventListener("blur", function(){
+        if (email.value.includes("@yahoo.com")) {
+            errorEmail.textContent = "Tidak menerima email @yahoo.com.";
+        } else {
+            errorEmail.textContent = "";
+        }
+    });
+
+    hp.addEventListener("input", function(){
+        errorHp.textContent =
+            /^\d+$/.test(hp.value) || hp.value === "" ? "" : "Harus angka.";
+    });
+
+    topik.addEventListener("change", function(){
+        errorTopik.textContent = topik.value === "" ? "Pilih topik." : "";
+    });
+
+    setuju.addEventListener("change", function(){
+        errorSetuju.textContent = this.checked ? "" : "Harus dicentang.";
+    });
+</script>
+
+</body>
+</html>

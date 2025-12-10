@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KONTAK - AYAM GEPREK SAMULYO</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/form.js"></script>
+    <script type="module" src="js/newsletter.js"></script>
+</head>
+<body>
+    <header>
+        <h1> AYAM GEPREK SAMULYO </h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>HUBUNGI KAMI</h2>
+        <p>Silahkan isi formulir berikut untuk menghubungi tim Ayam Geprek Samulyo</p>
+
+        <form action="#" method="post">
+            <label for="nama">Nama:</label>
+            <input type="text" name="nama" id="nama" required/><br>
+
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" required/><br>
+
+            <label for="kategori">Kategori Pesan:</label>
+            <select name="kategori" id="kategori">
+                <option value="umum">Umum</option>
+                <option value="produk">Produk</option>
+                <option value="kerjasama">Kerja Sama</option>
+            </select><br>
+            
+            <label for="Menu Ayam Geprek">Menu Ayam Geprek</label>
+            <select name="Menu Ayam Geprek" id="Menu Ayam Geprek">
+                <option value="Ayam Geprek Sambal Bakar">1. Ayam Geprek Sambal Bakar</option>
+                <option value="Ayam Geprek Sambal Matah">2. Ayam Geprek Sambal Matah</option>
+                <option value="Ayam Geprek Mercon">3. Ayam Geprek Mercon</option><br>
+            </select><br>
+
+            <label for="pesan">Pesan</label>
+            <textarea name="pesan" id="pesan" rows="5" cols="30"></textarea>
+    
+            <label for="tanggal">Tanggal Pengiriman:</label>
+            <input type="date" id="tanggal" name="tanggal" style="display: flex;"/><br>
+            
+            <label for="file">Upload Gambar/Dokumen:</label>
+            <input type="file" id="file" name="file" accept=".jpg, .jpeg, .png, .pdf, .doc, .docx" style="display: flex;">
+            <input type="checkbox" name="langganan" id="langganan" value="ya" style="display: flex;"><br>
+            <label for="langganan">Saya ingin menerima newslatter</label>
+            <button type="submit" style="display: flex;">kirim</button>
+        </form>
+
+        
+    <footer>
+        <p>&copy; 2025 Ayam Geprek Samulyo</p>
+    </footer>
+</body>
+</html>

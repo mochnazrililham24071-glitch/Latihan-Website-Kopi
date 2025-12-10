@@ -1,0 +1,350 @@
+/* ===== TEMA AYAM GEPREK SAMULYO (NUANSA ORANYE LEMBUT) ===== */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    background-color: #fff8f0; /* krem lembut */
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background-color: #e65100; /* oranye gelap */
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2em;
+    letter-spacing: 1px;
+}
+
+header h2 {
+    margin: 0;
+    font-size: 2.2em;
+    letter-spacing: 1px;
+    text-align: center;
+}
+/* NAVBAR */
+nav ul {
+    list-style: none;
+    background-color: #e65100; /* oranye terang */
+    margin: 0;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #fff3e0; /* hover oranye pucat */
+}
+
+/* MAIN CONTENT */
+main {
+    padding: 20px;
+}
+
+main h2 h3 {
+    text-align: center;
+}
+
+section {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+section h2 {
+    color: #e65100;
+    border-bottom: 3px solid #ffcc80;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+}
+
+/* CARD PRODUK */
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: inline-block;
+    width: 280px;
+    margin: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 14px rgba(230, 81, 0, 0.25);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h3 {
+    color: #e65100;
+    font-size: 1.2em;
+    margin: 10px 0;
+}
+
+.card p {
+    padding: 0 10px 15px 10px;
+    color: #555;
+}
+
+/* TABEL PRODUK / MENU */
+table {
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    margin-top: 30px;
+    font-size: 1rem;
+    background-color: #fff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    border: 1px solid #f5d7a2;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+th {
+    background-color: #ff9800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tr:nth-child(even) {
+    background-color: #fff3e0;
+}
+
+tr:hover {
+    background-color: #ffe0b2;
+}
+
+/* FORM KONTAK */
+form {
+    max-width: 600px;
+    margin: 30px auto;
+    background-color: #fff8f0;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #e65100;
+    text-align: left;
+}
+
+form input[type="text"],
+form input[type="email"],
+form textarea,
+form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ffcc80;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: border-color 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form textarea:focus {
+    border-color: #fb8c00;
+    outline: none;
+}
+
+form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+form input[type="checkbox"] {
+    margin-right: 6px;
+}
+
+form button[type="submit"] {
+    background-color: #f57c00;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+form button[type="submit"]:hover {
+    background-color: #ef6c00;
+    transform: translateY(-2px);
+}
+
+/* GALERI */
+.galeri {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.galeri img {
+    width: 250px;
+    height: 180px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeri img:hover {
+    transform: scale(1.07);
+    box-shadow: 0 6px 12px rgba(230, 81, 0, 0.3);
+}
+
+/* TAHAPAN PRODUKSI */
+.tahapan {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.step {
+    background-color: #fff7f0;
+    border: 2px solid #f4b66a;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.step h4 {
+    color: #d85b00;
+    margin-bottom: 8px;
+}
+
+.kunjungi {
+  text-align: center;
+  margin: 50px auto;
+}
+
+.kunjungi h3 {
+  color: #3e2723;
+  border-bottom: 3px solid #ffd8a8;
+  display: inline-block;
+  padding-bottom: 5px;
+  margin-bottom: 25px;
+}
+
+.galeri-kunjungi {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Kartu IG lonjong */
+.card-ig {
+  background-color: #fff;
+  border-radius: 50px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 320px;
+  padding: 20px;
+  text-align: center;
+}
+
+.card-ig:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+
+/* Gambar lonjong */
+.card-ig img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 4px solid #ffb74d; /* oranye lembut khas ayam geprek */
+}
+
+/* Caption di bawah gambar */
+.card-ig .caption p {
+  margin: 0;
+  color: #555;
+  font-size: 15px;
+}
+
+.card-ig .caption a {
+  display: inline-block;
+  margin-top: 10px;
+  background-color: #ff7043;
+  color: white;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.card-ig .caption a:hover {
+  background-color: #e64a19;
+  transform: scale(1.05);
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .card-ig {
+    width: 85%;
+  }
+}
+
+/* FOOTER */
+footer {
+    background-color: #e65100;
+    color: #fff;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+}

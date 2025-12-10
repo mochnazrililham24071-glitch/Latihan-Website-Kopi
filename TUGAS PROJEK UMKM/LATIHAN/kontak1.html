@@ -1,0 +1,101 @@
+// Tugas Pertemuan 13 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KONTAK - AYAM GEPREK SAMULYO</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <h1> AYAM GEPREK SAMULYO </h1> 
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>HUBUNGI KAMI</h2>
+        <p>Silahkan isi formulir berikut untuk menghubungi tim Ayam Geprek Samulyo</p>
+
+        <form id="contactForm" action="#" method="post">
+            <label for="nama">Nama:</label>
+            <input type="text" name="nama" id="nama" required><br>
+
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" required><br>
+
+            <label for="kategori">Kategori Pesan:</label>
+            <select name="kategori" id="kategori">
+                <option value="umum">Umum</option>
+                <option value="produk">Produk</option>
+                <option value="kerjasama">Kerja Sama</option>
+            </select><br>
+
+            <label for="menu">Menu Ayam Geprek:</label>
+            <select name="menu" id="menu">
+                <option value="Ayam Geprek Sambal Bakar">Ayam Geprek Sambal Bakar</option>
+                <option value="Ayam Geprek Sambal Matah">Ayam Geprek Sambal Matah</option>
+                <option value="Ayam Geprek Mercon">Ayam Geprek Mercon</option>
+            </select><br>
+
+            <label for="pesan">Pesan:</label>
+            <textarea name="pesan" id="pesan" rows="5"></textarea><br>
+            <input type="checkbox" name="langganan" id="langganan" value="ya" style="display: flex;">
+            <label for="langganan">Saya ingin menerima newsletter</label><br>
+            <button type="submit"style="display: flex">Kirim</button>
+            <p id="errorMsg" style="color:red;"></p>
+        </form>
+    </main>
+
+    <script>
+        function formatPesan(nama, kategori, pesan) {
+            return `Halo, saya ${nama} ingin menyampaikan pesan mengenai ${kategori}: ${pesan}`;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("contactForm");
+            const errorMsg = document.getElementById("errorMsg");
+            const checkbox = document.getElementById("langganan");
+
+            checkbox.addEventListener("change", () => {
+                if (checkbox.checked) {
+                    alert("Terima kasih telah berlangganan!");
+                } else {
+                    alert("Langganan dibatalkan.");
+                }
+            });
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const nama = document.getElementById("nama").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const kategori = document.getElementById("kategori").value;
+                const pesan = document.getElementById("pesan").value.trim();
+
+                // Validasi ringkas Kurang eror
+                if (nama === "" || email === "") {
+                    errorMsg.textContent = "Nama dan Email wajib diisi.";
+                    return;
+                }
+
+                errorMsg.textContent = ""; // reset error
+                const hasil = formatPesan(nama, kategori, pesan);
+                alert(hasil);
+                form.reset();
+            });
+        });
+    </script>
+    <footer>
+        <p>&copy; 2025 Ayam Geprek Samulyo</p>
+    </footer>
+</body>
+</html>

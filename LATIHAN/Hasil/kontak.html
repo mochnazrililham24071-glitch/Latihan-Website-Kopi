@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KONTAK - KOPI NUSANTARA</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/form.js"></script>
+    <script type="module" src="js/newsletter.js"></script>
+</head>
+<body>
+    <header>
+        <h1> Kopi Nusantara </h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>HUBUNGI KAMI</h2>
+        <p>Silahkan isi formulir berikut untuk menghubungi tim Kopi Nusantara </p>
+        <div class="container">
+    <form id="formKontak" action="#" method="post">
+        <label for="nama">Nama:</label>
+        <input type="text" id="nama" name="nama" required /><br>
+        
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required /><br>
+        
+        <label for="kategori">Kategori Pesan:</label>
+        <select id="kategori" name="kategori">
+        
+        <option value="umum">Umum</option>
+        <option value="produk">Produk</option>
+        <option value="kerjasama">Kerja Sama</option>
+        </select><br>
+        
+        <label for="pesan">Pesan:</label>
+        <textarea id="pesan" name="pesan" rows="5"
+        cols="30"></textarea><br>
+        
+        <input type="checkbox" id="langganan" name="langganan" value="ya">
+        <label for="langganan">Saya ingin menerima newsletter</label>
+        <button type="submit">Kirim</button>
+        <p id="errorMsg" style="color:red;"></p>
+    </form>
+          
+<script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("formKontak");
+            const nama = document.getElementById("nama");
+            const email = document.getElementById("email");
+            const pesan = document.getElementById("pesan");
+            const errorMsg = document.getElementById("errorMsg");
+            
+        form.addEventListener("submit", function (e) {
+            e.preventDefault(); // mencegah reload halaman
+            if (nama.value === "" || email.value === "" || pesan.value === "") {
+                errorMsg.textContent = "Semua field harus diisi.";
+            } else {
+                errorMsg.textContent = "";
+                alert("Pesan berhasil dikirim!");
+                form.reset();
+            }
+        });
+    });
+</script>
+
+<h3>Daftar Wishlist Produk</h3>
+    <form>
+        <input type="text" id="produkInput" placeholder="Nama produk..."/>
+        <p>Preview: <span id="previewProduk"></span></p>
+        <button id="tambahBtn">Tambah Produk</button>
+    </form>
+
+<ul id="daftarProduk"></ul>
+<hr />
+    <label for="temaSelect">Pilih Tema Warna: </label>
+    <select id="temaSelect">
+        <option value="white">Putih</option>
+        <option value="lightblue">Biru Muda</option>
+        <option value="lightyellow">Kuning Muda</option>
+    </select>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const produkInput = document.getElementById("produkInput");
+        const tambahBtn = document.getElementById("tambahBtn");
+        const daftarProduk = document.getElementById("daftarProduk");
+        const previewProduk = document.getElementById("previewProduk");
+        const temaSelect = document.getElementById("temaSelect");
+       
+        // Event 1: Tambah Produk ke daftar (click)
+        tambahBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const namaProduk = produkInput.value.trim();
+            if (namaProduk !== "") {
+                const li = document.createElement("li");
+                li.textContent = namaProduk;
+        
+        // Tambahkan Event Hover (mouseover & mouseout)
+        li.addEventListener("mouseover", () => li.style.backgroundColor = "#e0e0e0");
+        li.addEventListener("mouseout", () => li.style.backgroundColor = "");
+        
+        // Tambahkan Event Hapus (dblclick)
+        li.addEventListener("dblclick", () => {
+            if (confirm("Yakin ingin menghapus produk ini?")) {
+                li.remove();
+            }
+        });
+        
+        daftarProduk.appendChild(li);
+        produkInput.value = "";
+        previewProduk.textContent = "";
+        }
+    });
+        
+        // Event 2: Preview input secara langsung (keyup)
+        produkInput.addEventListener("keyup", function () {
+            previewProduk.textContent = produkInput.value;
+        });
+        
+        // Event 3: Ubah tema background (change)
+        temaSelect.addEventListener("change", function () {
+            document.body.style.backgroundColor = temaSelect.value;
+        });
+    });
+</script>
+
+    <footer>
+        <p>&copy; 2025 Kopi Nusantara. Semua hak dilindungi.</p>
+    </footer>
+</body>
+</html>

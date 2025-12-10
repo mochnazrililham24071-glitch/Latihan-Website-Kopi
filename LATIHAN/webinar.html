@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kopi Nusantara - UMKM penyaji kopi lokal berkualitas tinggi dari seluruh Indonesia, langsung dari petani ke cangkir Anda.">
+  <title>Profil UMKM - Kopi Nusantara</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+     <nav>
+      <div class="nav-container">
+        <div class="logo">
+          <img src="images/logo.png" alt="Logo Kopi Nusantara" />
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+          <li><a href="webinar.html">Webinar</a></li>
+        </ul>
+      </div>
+    </nav>
+<body>
+
+<div class="container">
+    <style>
+        .error {
+            color: red;
+            font-size: 0.8rem;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            display: block;
+        }
+    </style>
+
+    <h2>Form Pendaftaran Webinar</h2>
+    <div id="successMsg">Pendaftaran berhasil!</div>
+    <form id="webinarForm">
+
+        <!-- Nama -->
+        <label for="nama">Nama Lengkap:</label>
+        <input type="text" id="nama">
+        <span class="error" id="errorNama"></span>
+
+        <!-- Email -->
+        <label for="email">Email:</label>
+        <input type="email" id="email">
+        <span class="error" id="errorEmail"></span>
+
+        <!-- No HP -->
+        <label for="hp">No HP:</label>
+        <input type="text" id="hp">
+        <span class="error" id="errorHp"></span>
+
+        <!-- Topik Webinar -->
+        <label for="topik">Pilih Topik Webinar:</label>
+        <select id="topik">
+            <option value="">-- Pilih Topik --</option>
+            <option value="marketing">Strategi Marketing</option>
+            <option value="branding">Branding Produk</option>
+            <option value="ads">Iklan & Campaign</option>
+        </select>
+        <span class="error" id="errorTopik"></span>
+
+        <!-- Checkbox -->
+        <p style="display: flex;">1. Pendaftar berusia minimal 18 tahun!</p>
+        <p style="display: flex;">2. Pendaftar sudah memiliki KTP!</p>
+        <p style="display: flex;">3. Pendaftar bersungguh-sungguh mengikuti acara!</p>
+        <input type="checkbox" id="setuju">
+        <label for="setuju">Saya menyetujui syarat & ketentuan</label><br>
+        <span class="error" id="errorSetuju"></span>
+
+        <button type="submit">Daftar Webinar</button>
+    </form>
+
+</div>
+
+<script>
+
+    const form = document.getElementById("webinarForm");
+    const nama = document.getElementById("nama");
+    const email = document.getElementById("email");
+    const hp = document.getElementById("hp");
+    const topik = document.getElementById("topik");
+    const setuju = document.getElementById("setuju");
+
+    const errorNama = document.getElementById("errorNama");
+    const errorEmail = document.getElementById("errorEmail");
+    const errorHp = document.getElementById("errorHp");
+    const errorTopik = document.getElementById("errorTopik");
+    const errorSetuju = document.getElementById("errorSetuju");
+
+    const successMsg = document.getElementById("successMsg");
+    successMsg.style.display = "none";
+
+
+    // ----------- VALIDASI SAAT SUBMIT -----------
+    form.addEventListener("submit", function(e){
+        let valid = true;
+        successMsg.style.display = "none";
+
+        // Nama minimal 3 karakter
+        if (nama.value.trim().length < 3) {
+            errorNama.textContent = "Nama minimal 3 karakter.";
+            valid = false;
+        } else {
+            errorNama.textContent = "";
+        }
+
+        // Email — valid & bukan yahoo.com
+        const pattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/i;
+        if (!pattern.test(email.value)) {
+            errorEmail.textContent = "Format email tidak valid.";
+            valid = false;
+        } 
+        else if (email.value.includes("@yahoo.com")) {
+            errorEmail.textContent = "Email tidak boleh menggunakan @yahoo.com.";
+            valid = false;
+        }
+        else {
+            errorEmail.textContent = "";
+        }
+
+        // HP angka
+        if (!/^\d+$/.test(hp.value)) {
+            errorHp.textContent = "Nomor HP harus angka.";
+            valid = false;
+        } else {
+            errorHp.textContent = "";
+        }
+
+        // Topik wajib dipilih
+        if (topik.value === "") {
+            errorTopik.textContent = "Silakan pilih topik.";
+            valid = false;
+        } else {
+            errorTopik.textContent = "";
+        }
+
+        // Checkbox wajib dicentang
+        if (!setuju.checked) {
+            errorSetuju.textContent = "Anda harus menyetujui syarat & ketentuan.";
+            valid = false;
+        } else {
+            errorSetuju.textContent = "";
+        }
+
+        if (!valid) {
+            e.preventDefault();
+            return;
+        }
+
+        // Jika lolos validasi
+        e.preventDefault();
+        successMsg.style.display = "block";
+        form.reset();
+    });
+
+    // ----------- VALIDASI REAL-TIME -----------
+
+    nama.addEventListener("input", function(){
+        errorNama.textContent = 
+            nama.value.trim().length < 3 ? "Minimal 3 karakter." : "";
+    });
+
+    email.addEventListener("blur", function(){
+        if (email.value.includes("@yahoo.com")) {
+            errorEmail.textContent = "Tidak menerima email @yahoo.com.";
+        } else {
+            errorEmail.textContent = "";
+        }
+    });
+
+    hp.addEventListener("input", function(){
+        errorHp.textContent =
+            /^\d+$/.test(hp.value) || hp.value === "" ? "" : "Harus angka.";
+    });
+
+    topik.addEventListener("change", function(){
+        errorTopik.textContent = topik.value === "" ? "Pilih topik." : "";
+    });
+
+    setuju.addEventListener("change", function(){
+        errorSetuju.textContent = this.checked ? "" : "Harus dicentang.";
+    });
+</script>
+
+<footer>
+        <p>&copy; 2025 Kopi Nusantara. Hak cipta dilindungi.</p>
+</footer>
+</body>
+</html>

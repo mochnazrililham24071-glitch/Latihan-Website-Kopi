@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produk - UMKM Kopi Nusantara</title>
+  <link rel="stylesheet" href="produk.css" />
+</head>
+<body>
+  <header>
+    <h1>Kopi Nusantara</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tentang.html">Tentang Kami</a></li>
+        <li><a href="produk.html" class="active">Produk</a></li>
+        <li><a href="galeri.html">Galeri</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+  <main>
+    <!-- Produk Unggulan -->
+    <h2>Produk Unggulan Kami</h2>
+    <p>Pilih produk kopi favorit Anda dari daftar berikut:</p>
+
+    <div class="produk-container">
+      <div class="product-card">
+        <img src="images/A.jpg" alt="Kopi Arabika Gayo">
+        <h3>Kopi Arabika Gayo</h3>
+        <p>Kopi khas Aceh dengan aroma segar dan rasa asam yang halus.</p>
+        <a href="detail-gayo.html" class="btn">Detail Produk</a>
+      </div>
+
+      <div class="product-card">
+        <img src="images/bg.jpg" alt="Kopi Robusta Batang">
+        <h3>Kopi Robusta Batang</h3>
+        <p>Kopi robusta dari Batang dengan rasa kuat dan pekat.</p>
+        <a href="detail-robusta.html" class="btn">Detail Produk</a>
+      </div>
+
+      <div class="product-card">
+        <img src="image/PRODUK4.jpg" alt="Kopi Liberika Riau">
+        <h3>Kopi Liberika Riau</h3>
+        <p>Kopi langka dengan aroma unik dan cita rasa berbeda.</p>
+        <a href="detail-liberika.html" class="btn">Detail Produk</a>
+      </div>
+    </div>
+
+    <!-- Tabel Produk -->
+    <h2>Daftar Produk</h2>
+    <p>Berikut daftar produk Kopi Nusantara yang kami sediakan:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Produk</th>
+          <th>Ukuran</th>
+          <th>Harga</th>
+          <th>Jenis Kopi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Kopi Arabika Gayo</td>
+          <td>250g</td>
+          <td>Rp. 45.000</td>
+          <td rowspan="2">Arabika</td>
+        </tr>
+        <tr>
+          <td>Kopi Arabika Petungkriyono</td>
+          <td>300g</td>
+          <td>Rp. 48.500</td>
+        </tr>
+        <tr>
+          <td>Kopi Robusta Batang</td>
+          <td>250g</td>
+          <td>Rp. 46.000</td>
+          <td rowspan="3">Robusta</td>
+        </tr>
+        <tr>
+          <td>Kopi Robusta Temanggung</td>
+          <td>250g</td>
+          <td>Rp. 38.000</td>
+        </tr>
+        <tr>
+          <td>Kopi Robusta Linggoasri</td>
+          <td>225g</td>
+          <td>Rp. 35.000</td>
+        </tr>
+        <tr>
+          <td>Kopi Liberika Riau</td>
+          <td>250g</td>
+          <td>Rp. 42.000</td>
+          <td rowspan="2">Liberika</td>
+        </tr>
+        <tr>
+          <td>Kopi Liberika Banjar</td>
+          <td>300g</td>
+          <td>Rp. 43.000</td>
+        </tr>
+        <tr>
+          <td colspan="4" style="text-align: center; background-color: #eee;">
+            Semua Harga Sudah Termasuk PPN
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <!-- Profil Produk -->
+    <h3>Profil Produk</h3>
+    <div class="profil-container">
+      <div class="profil-card">
+        <img src="images/bg.jpg" alt="Kemasan Kopi Arabika Gayo">
+        <h3>Kemasan Kopi Arabika Gayo</h3>
+        <p>Kopi ini berasal dari dataran tinggi Gayo, memiliki cita rasa asam segar dan aroma kopi yang khas.</p>
+        <a href="detail-gayo.html" class="btn">Detail Produk</a>
+      </div>
+
+      <div class="profil-card">
+        <img src="images/poduk.jpg" alt="Kemasan Kopi Arabika Petungkriyono">
+        <h3>Kemasan Kopi Arabika Petungkriyono</h3>
+        <p>Kopi khas pegunungan Petungkriyono dengan aroma floral dan rasa seimbang.</p>
+        <a href="detail-petung.html" class="btn">Detail Produk</a>
+      </div>
+
+      <div class="profil-card">
+        <img src="images/bg.jpg" alt="Kemasan Kopi Robusta Temanggung">
+        <h3>Kemasan Kopi Robusta Temanggung</h3>
+        <p>Kopi robusta dengan rasa pekat khas dari Temanggung, cocok untuk pecinta kopi kuat.</p>
+        <a href="detail-robusta.html" class="btn">Detail Produk</a>
+      </div>
+    </div>
+
+    <!-- Video -->
+    <h3>Lihat Video Kami</h3>
+    <div class="video-container">
+      <div>
+        <video controls>
+          <source src="video/video1.mp4" type="video/mp4">
+          Browser Anda tidak mendukung video.
+        </video>
+        <p>Proses Sangrai Kopi</p>
+      </div>
+
+      <div>
+        <video controls>
+          <source src="video/video2.mp4" type="video/mp4">
+          Browser Anda tidak mendukung video.
+        </video>
+        <p>Pengemasan Kopi</p>
+      </div>
+
+      <div>
+        <video controls>
+          <source src="video/video3.mp4" type="video/mp4">
+          Browser Anda tidak mendukung video.
+        </video>
+        <p>Review Produk</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

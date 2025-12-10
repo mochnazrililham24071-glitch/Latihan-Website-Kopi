@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KONTAK - AYAM GEPREK SAMULYO</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- JQUERY -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --brand: #fb8c00;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--brand);
+        }
+
+        footer {
+            background-color: var(--brand);
+        }
+
+        .btn-brand {
+            background-color: var(--brand) !important;
+            color: white !important;
+        }
+
+        .form-card {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        li.list-group-item:hover {
+            background-color: #ffe0b2 !important;
+        }
+
+        /* ★ area konten yang berubah warna */
+        #contentArea {
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="text-white py-4">
+    <div class="container text-center">
+       <h1>AYAM GEPREK SAMULYO</h1>
+       <p>MENYEDIAKAN BERBAGAI VARIAN AYAM GEPREK DENGAN HARGA TERJANGKAU</p>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: transparent;">
+        <div class="container justify-content-center">
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="navMenu">
+                <ul class="navbar-nav gap-3 fw-semibold text-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang Kami</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produk.html">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="kontak3.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- ★ AREA KONTEN (ganti background tema di sini) -->
+<div id="contentArea">
+
+<section class="text-center my-4">
+    <h2 class="fw-bold">Hubungi Kami</h2>
+    <p>Silakan isi formulir di bawah untuk menghubungi tim Ayam Geprek Samulyo</p>
+</section>
+
+<main class="container my-5">
+
+    <!-- FORM KONTAK -->
+    <div class="card shadow form-card">
+        <div class="card-body">
+            <h3 class="text-center mb-3">Formulir Kontak</h3>
+
+            <div id="successMsg" class="alert alert-success d-none">Pendaftaran berhasil!</div>
+
+            <form id="KontakForm">
+                <div class="mb-3">
+                    <label class="form-label">Nama Lengkap</label>
+                    <input type="text" id="nama" class="form-control">
+                    <small id="errorNama" class="text-danger"></small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="email" class="form-control">
+                    <small id="errorEmail" class="text-danger"></small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nomor HP</label>
+                    <input type="text" id="hp" class="form-control">
+                    <small id="errorHp" class="text-danger"></small>
+                </div>
+
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="setuju">
+                    <label for="setuju" class="form-check-label">Saya menyetujui syarat & ketentuan</label>
+                </div>
+                <small id="errorSetuju" class="text-danger"></small>
+
+                <div class="mt-3">
+                    <button class="btn btn-brand" type="submit">Kirim</button>
+                    <button class="btn btn-secondary" id="clearBtn" type="button">Clear Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- WISHLIST -->
+    <div class="mt-5 card shadow p-3 form-card">
+        <h4>Daftar Wishlist Produk</h4>
+
+        <form>
+            <input type="text" id="produkInput" placeholder="Nama produk..." class="form-control">
+            <p class="mt-2">Preview: <span id="previewProduk" class="fw-bold"></span></p>
+            <button id="tambahBtn" class="btn btn-brand mt-2">Tambah Produk</button>
+        </form>
+
+        <ul id="daftarProduk" class="list-group mt-3"></ul>
+    </div>
+
+    <!-- PILIH TEMA -->
+    <div class="mt-4 text-center">
+        <label class="form-label fw-bold">Pilih Tema Warna:</label>
+        <select id="temaSelect" class="form-select mx-auto" style="max-width: 300px;">
+            <option value="white">Putih</option>
+            <option value="lightblue">Biru Muda</option>
+            <option value="lightyellow">Kuning Muda</option>
+        </select>
+    </div>
+
+</main>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center text-white py-3 mt-5">
+    <p>&copy; 2025 AYAM GEPREK SAMULYO. SEMUA HAK DILINDUNGI</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+/* Validasi */
+const form = document.getElementById("KontakForm");
+const nama = document.getElementById("nama");
+const email = document.getElementById("email");
+const hp = document.getElementById("hp");
+const setuju = document.getElementById("setuju");
+const errorNama = document.getElementById("errorNama");
+const errorEmail = document.getElementById("errorEmail");
+const errorHp = document.getElementById("errorHp");
+const errorSetuju = document.getElementById("errorSetuju");
+const successMsg = document.getElementById("successMsg");
+
+form.addEventListener("submit", function(e){
+    let valid = true;
+    successMsg.classList.add("d-none");
+
+    if (nama.value.trim().length < 3) {
+        errorNama.textContent = "Nama minimal 3 karakter.";
+        valid = false;
+    } else errorNama.textContent = "";
+
+    const pattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/i;
+    if (!pattern.test(email.value)) {
+        errorEmail.textContent = "Format email tidak valid.";
+        valid = false;
+    } else if (email.value.includes("@yahoo.com")) {
+        errorEmail.textContent = "Email tidak boleh menggunakan @yahoo.com.";
+        valid = false;
+    } else errorEmail.textContent = "";
+
+    if (!/^\d+$/.test(hp.value)) {
+        errorHp.textContent = "Nomor HP harus angka.";
+        valid = false;
+    } else errorHp.textContent = "";
+
+    if (!setuju.checked) {
+        errorSetuju.textContent = "Anda harus menyetujui syarat & ketentuan.";
+        valid = false;
+    } else errorSetuju.textContent = "";
+
+    if (!valid) {
+        e.preventDefault();
+        return;
+    }
+
+    e.preventDefault();
+    successMsg.classList.remove("d-none");
+    form.reset();
+});
+
+/* Wishlist + Tema */
+document.addEventListener("DOMContentLoaded", function () {
+    const produkInput = document.getElementById("produkInput");
+    const tambahBtn = document.getElementById("tambahBtn");
+    const daftarProduk = document.getElementById("daftarProduk");
+    const previewProduk = document.getElementById("previewProduk");
+    const temaSelect = document.getElementById("temaSelect");
+
+    tambahBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        const namaProduk = produkInput.value.trim();
+        if (namaProduk !== "") {
+            const li = document.createElement("li");
+            li.textContent = namaProduk;
+            li.classList.add("list-group-item");
+
+            li.addEventListener("mouseover", () => li.style.backgroundColor = "#ffe0b2");
+            li.addEventListener("mouseout", () => li.style.backgroundColor= "");
+
+            li.addEventListener("dblclick", () => {
+                if (confirm("Yakin ingin menghapus produk ini?")) li.remove();
+            });
+
+            daftarProduk.appendChild(li);
+            produkInput.value = "";
+            previewProduk.textContent = "";
+        }
+    });
+
+    produkInput.addEventListener("keyup", () => {
+        previewProduk.textContent = produkInput.value;
+    });
+
+    temaSelect.addEventListener("change", () => {
+        document.getElementById("contentArea").style.backgroundColor = temaSelect.value;
+    });
+});
+</script>
+
+</body>
+</html>
